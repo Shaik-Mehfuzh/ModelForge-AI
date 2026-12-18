@@ -1,0 +1,6 @@
+{
+  "name": "ModelForge AI",
+  "description": "Intelligent AutoML platform for automated EDA, preprocessing, multi-model training, hyperparameter optimization, SHAP explainability, and deployment-ready predictions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,25 @@
+services:
+  modelforge-web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    volumes:
+      - modelforge_data:/app/data
+
+  # Optional Python FastAPI ML worker service
+  modelforge-python-api:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./python_backend:/app
+    command: sh -c "pip install -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    profiles:
+      - python
+
+volumes:
+  modelforge_data:
